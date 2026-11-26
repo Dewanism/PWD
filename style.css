@@ -66,12 +66,49 @@ html {
 }
 
 /* Top bar */
+/* Brushed graphite header with a ruler scale along the bottom */
 .site-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 18px var(--gutter);
+    padding: 20px var(--gutter) 22px;
+    position: relative;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 45%),
+        linear-gradient(180deg, #232a33, #14191f);
+}
+
+/* Measuring-tape ticks: fine silver every 12px, taller gold every 60px */
+.site-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 9px;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 200, 61, 0.85) 0 1px, transparent 1px 60px) left bottom / 100% 9px no-repeat,
+        repeating-linear-gradient(90deg, rgba(233, 238, 244, 0.35) 0 1px, transparent 1px 12px) left bottom / 100% 4px no-repeat;
+}
+
+/* Homepage: full-screen sections, no extra margins around them */
+.home .construction-main {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+html {
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 .brand {
@@ -87,7 +124,6 @@ html {
     width: 44px;
     height: 44px;
     display: block;
-    filter: drop-shadow(0 0 10px rgba(255, 207, 79, 0.35));
 }
 
 .brand-text {
@@ -147,17 +183,61 @@ html {
 .construction-main {
     align-self: center;
     width: min(100% - 2 * var(--gutter), 780px);
-    margin: clamp(40px, 9vh, 104px) auto;
+    margin: clamp(48px, 10vh, 112px) auto clamp(72px, 12vh, 136px);
     padding-left: var(--indent);
     animation: riseIn 700ms ease-out both;
 }
 
 /* Homepage hero: text left, emblem right */
 .hero {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: center;
+    align-content: center;
     gap: clamp(32px, 5vw, 72px);
+    /* Fill the screen below the header (~94px incl. caution tape) */
+    min-height: calc(100vh - 94px);
+    min-height: calc(100svh - 94px);
+    padding-block: clamp(72px, 12vh, 140px);
+}
+
+.scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(20px, 4vh, 40px);
+    transform: translateX(-50%);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+    text-decoration: none;
+    transition: color 200ms ease;
+}
+
+.scroll-cue span {
+    font-size: 1rem;
+    color: var(--gold);
+    animation: nudge 1.8s ease-in-out infinite;
+}
+
+.scroll-cue:hover {
+    color: var(--gold);
+}
+
+@keyframes nudge {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(5px);
+    }
 }
 
 .home::after {
@@ -402,11 +482,11 @@ html {
 
 /* Recent work */
 .works {
-    margin-top: clamp(40px, 7vh, 64px);
+    margin-top: clamp(80px, 13vh, 140px);
 }
 
 .works h2 {
-    margin: 0 0 12px;
+    margin: 0 0 20px;
     font-family: var(--mono);
     font-size: 0.72rem;
     font-weight: 600;
@@ -578,16 +658,40 @@ html {
     left: 0;
     width: 16px;
     /* Gold, polished silver and electric blue: warm, neutral, cool */
+    /* Each band is a seamless tile so the sheen can loop along the stripe */
     background:
-        linear-gradient(180deg, #ffe49a, var(--stripe-gold) 40%, #e6a21c 100%) 0 0 / 4px 100% no-repeat,
-        linear-gradient(180deg, #ffffff, var(--stripe-silver) 30%, #a9b4c2 60%, #f4f7fa 85%, #b8c2ce) 6px 0 / 4px 100% no-repeat,
-        linear-gradient(180deg, #6fb0ff, var(--stripe-blue) 45%, #1f5fd6 100%) 12px 0 / 4px 100% no-repeat;
+        linear-gradient(180deg, #e6a21c, var(--stripe-gold) 20%, #fff1c2 50%, var(--stripe-gold) 80%, #e6a21c) 0 0 / 4px 220px repeat-y,
+        linear-gradient(180deg, #a9b4c2, var(--stripe-silver) 25%, #ffffff 50%, var(--stripe-silver) 75%, #a9b4c2) 6px 0 / 4px 180px repeat-y,
+        linear-gradient(180deg, #1f5fd6, var(--stripe-blue) 20%, #9ccbff 50%, var(--stripe-blue) 80%, #1f5fd6) 12px 0 / 4px 260px repeat-y;
+    transform-origin: top;
+    animation:
+        stripeDraw 1100ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both,
+        stripeFlow 6s linear infinite;
     /* Fade the ends so the stripe feels drawn, not boxed */
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
     mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
     filter:
         drop-shadow(0 0 4px rgba(255, 200, 61, 0.35))
         drop-shadow(0 0 10px rgba(47, 123, 255, 0.3));
+}
+
+@keyframes stripeDraw {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+/* Gold and blue flow down, silver flows up; each loops on its own tile height */
+@keyframes stripeFlow {
+    from {
+        background-position: 0 0, 6px 0, 12px 0;
+    }
+    to {
+        background-position: 0 660px, 6px -540px, 12px 520px;
+    }
 }
 
 .works-body .project-link {
@@ -604,11 +708,176 @@ html {
     }
 }
 
+/* Light band behind Recent work, full-bleed, with a blue blueprint grid.
+   --gx/--gy are set by script so its 48px grid lines up with the page grid. */
+.band-light {
+    --ink-dark: #0a1622;
+    position: relative;
+    isolation: isolate;
+    margin-top: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding-block: clamp(96px, 16vh, 180px);
+    scroll-snap-align: start;
+    clip-path: inset(0 -100vmax);
+    color: var(--ink-dark);
+}
+
+.band-light::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: -100vmax;
+    right: -100vmax;
+    background-color: #e2e7ed;
+    background-image:
+        linear-gradient(rgba(21, 82, 163, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 82, 163, 0.14) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: var(--gx, 0px) var(--gy, 0px);
+}
+
+/* Gold hairline where the band meets the hero */
+.band-light::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100vmax;
+    right: -100vmax;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+}
+
+/* Glowing electric-blue tag for the section label */
+.band-light h2 {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 8px 14px;
+    background: #0a1622;
+    color: #7cc0ff;
+    text-shadow: 0 0 6px rgba(92, 168, 255, 0.9), 0 0 16px rgba(47, 123, 255, 0.6);
+    box-shadow:
+        0 0 0 1px rgba(92, 168, 255, 0.45),
+        0 0 18px rgba(47, 123, 255, 0.45),
+        0 0 40px rgba(47, 123, 255, 0.2);
+}
+
+.band-light h2::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #7cc0ff;
+    box-shadow: 0 0 8px #5aa8ff, 0 0 16px #2f7bff;
+    animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+.band-light .works-list {
+    border-top-color: rgba(10, 22, 34, 0.12);
+}
+
+.band-light .works-list li {
+    border-bottom-color: rgba(10, 22, 34, 0.12);
+}
+
+.band-light .works-list a::before {
+    color: #8794a5;
+}
+
+.band-light .work-name {
+    color: var(--ink-dark);
+}
+
+.band-light .work-meta {
+    color: #5d6b7d;
+}
+
+.band-light .work-url {
+    color: #33475e;
+}
+
+.band-light .works-list a:hover,
+.band-light .works-list a:focus-visible {
+    background: linear-gradient(90deg, rgba(255, 200, 61, 0.18), transparent 70%);
+}
+
+.band-light .works-list a:hover .work-name,
+.band-light .works-list a:hover .work-url,
+.band-light .works-list a:focus-visible .work-name,
+.band-light .works-list a:focus-visible .work-url {
+    color: #9a6700;
+}
+
+.band-light .works-list a:focus-visible {
+    outline-color: #9a6700;
+}
+
+.band-light .work-status.done {
+    color: #12804a;
+    background: rgba(18, 128, 74, 0.08);
+}
+
+.band-light .work-status.wip {
+    color: #9a6700;
+    background: rgba(255, 200, 61, 0.18);
+}
+
+.band-light .work-status::before {
+    box-shadow: none;
+}
+
+.band-light .works-preview {
+    border-color: rgba(10, 22, 34, 0.18);
+    box-shadow: 0 24px 50px rgba(10, 22, 34, 0.22);
+}
+
+.band-light .project-link {
+    color: #9a6700;
+    border-bottom-color: #9a6700;
+}
+
+.band-light a.project-link:hover {
+    color: var(--ink-dark);
+    text-shadow: none;
+}
+
+/* Navy track so the silver stripe still reads on white */
+.band-light .works-body::before {
+    z-index: 1;
+}
+
+.band-light .works-body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -5px;
+    width: 26px;
+    background: #0a1622;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+}
+
 /* Work page */
 .projects {
     display: grid;
-    gap: clamp(40px, 6vw, 64px);
-    margin-top: clamp(36px, 5vh, 56px);
+    gap: clamp(56px, 8vw, 96px);
+    margin-top: clamp(64px, 10vh, 112px);
 }
 
 .project {
@@ -616,7 +885,7 @@ html {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: clamp(24px, 4vw, 48px);
     align-items: center;
-    padding-bottom: clamp(40px, 6vw, 64px);
+    padding-bottom: clamp(56px, 8vw, 96px);
     border-bottom: 1px solid var(--line);
 }
 
@@ -634,13 +903,32 @@ a.project-preview:hover {
     box-shadow: 0 0 28px rgba(255, 207, 79, 0.22);
 }
 
+/* Browser-style address bar on preview windows */
 .preview-bar {
-    display: block;
-    padding: 8px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    padding: 9px 14px;
+    background: linear-gradient(180deg, #1f3a5c, #152b45);
+    border-bottom: 2px solid var(--gold);
     font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--faint);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #eef3f9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Gold, silver and blue squares, matching the work-list stripe */
+.preview-bar::before {
+    content: "";
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    background: var(--stripe-gold);
+    box-shadow: 11px 0 0 var(--stripe-silver), 22px 0 0 var(--stripe-blue);
 }
 
 .project-preview img {
@@ -742,7 +1030,7 @@ a.project-link:hover {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     gap: clamp(32px, 5vw, 64px);
-    margin-top: clamp(32px, 5vh, 48px);
+    margin-top: clamp(56px, 9vh, 96px);
 }
 
 .contact-form {
@@ -963,7 +1251,7 @@ a.project-link:hover {
     }
 
     .construction-main {
-        margin-block: 40px 48px;
+        margin-block: 40px 72px;
     }
 
     .works-list a {
@@ -1008,6 +1296,9 @@ a.project-link:hover {
 
 @media (prefers-reduced-motion: reduce) {
     .construction-main,
+    .band-light h2::before,
+    .scroll-cue span,
+    .works-body::before,
     .ring-outer,
     .ring-arc,
     .status-dot,

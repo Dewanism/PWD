@@ -31,7 +31,7 @@
         <meta property="og:locale" content="en_CA">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="Promontory Web Designs | Under Construction">
-        <meta name="twitter:description" content="Chilliwack and Promontory web design. Promontory Web Designs is rebuilding the site. ETA January 1, 2027.">
+        <meta name="twitter:description" content="Chilliwack and Promontory web design. Promontory Web Designs is rebuilding the site. ETA February 2027.">
         <meta name="twitter:image" content="https://dewanism.com/Images/PWDLogo.png">
         <meta name="theme-color" content="#0a1f34">
         <link rel="icon" type="image/png" href="Images/PWDLogo.png">
@@ -91,7 +91,7 @@
 
             <dl class="eta">
                 <dt>ETA</dt>
-                <dd><strong>January 1, 2027</strong> <span>Expected launch</span></dd>
+                <dd><strong>February 2027</strong> <span>Expected launch</span></dd>
             </dl>
 
             <a class="cta" href="contact.html">Start a project <span aria-hidden="true">&rarr;</span></a>
@@ -106,9 +106,11 @@
                 <span class="coord coord-n">N 49.1579&deg;</span>
                 <span class="coord coord-w">W 121.9515&deg;</span>
             </figure>
+
+            <a class="scroll-cue" href="#recent-work">Recent work <span aria-hidden="true">&darr;</span></a>
             </div>
 
-            <section class="works" aria-labelledby="works-title">
+            <section class="works band-light" id="recent-work" aria-labelledby="works-title">
                 <h2 id="works-title">Recent work</h2>
                 <div class="works-grid">
                 <figure class="works-preview" aria-hidden="true">
@@ -141,7 +143,7 @@
                         <a href="https://dewanism.github.io/AutoTrainerV2/" target="_blank" rel="noopener" data-label="theautotrainer.com &middot; preview">
                             <span class="work-name">The Auto Trainer</span>
                             <span class="work-status wip">In progress</span>
-                            <span class="work-meta">Car sales training</span>
+                            <span class="work-meta">Car sales training &middot; Vancouver, BC</span>
                             <span class="work-url">View preview <span aria-hidden="true">&#8599;</span></span>
                         </a>
                     </li>
@@ -158,6 +160,24 @@
         </footer>
 
         <script>
+            /* Align the light band's grid with the page grid (48px from the page origin) */
+            (function () {
+                var band = document.querySelector(".band-light");
+                if (!band) return;
+                function align() {
+                    var rect = band.getBoundingClientRect();
+                    var bleed = Math.max(window.innerWidth, window.innerHeight);
+                    var left = rect.left + window.scrollX - bleed;
+                    var top = rect.top + window.scrollY;
+                    band.style.setProperty("--gx", -left + "px");
+                    band.style.setProperty("--gy", -top + "px");
+                }
+                align();
+                window.addEventListener("load", align);
+                window.addEventListener("resize", align);
+                document.querySelector(".construction-main").addEventListener("animationend", align);
+            })();
+
             (function () {
                 var frames = document.querySelectorAll(".works-preview-frame > *");
                 var label = document.querySelector("[data-preview-url]");
