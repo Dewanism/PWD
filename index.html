@@ -70,31 +70,46 @@
         </script>
     </head>
     <body class="construction-page">
+        <header class="site-bar">
+            <a class="brand" href="index.html">
+                <img src="Images/PWDLogo.png" alt="" width="36" height="36">
+                <span class="brand-text">
+                    <span class="brand-name">Promontory</span>
+                    <span class="brand-sub">Web Designs</span>
+                </span>
+            </a>
+            <span class="status"><span class="status-dot" aria-hidden="true"></span>Under construction</span>
+        </header>
         <div class="hazard" aria-hidden="true"></div>
 
-        <header class="site-bar">
-            <a class="brand" href="/">
-                <img src="Images/PWDLogo.png" alt="" width="36" height="36">
-                <span>Promontory Web Designs</span>
-            </a>
-            <span class="status"><span class="status-dot" aria-hidden="true"></span>Pardon our dust</span>
-        </header>
-
-        <main class="construction-main">
-            <h1>Website<br>under construction.</h1>
-            <p class="lede">Not accepting any new clients until further notice. The pixels are currently held together with caution tape.</p>
+        <main class="construction-main wide-main">
+            <h1>A new website<br>is on the way.</h1>
+            <p class="lede">We're rebuilding our site, but we're booking new projects now. Take a look at some recent client work below, or get in touch to start yours.</p>
 
             <dl class="eta">
                 <dt>ETA</dt>
-                <dd><strong>January 1, 2027</strong> <span>Pretty reasonable, right?</span></dd>
+                <dd><strong>January 1, 2027</strong> <span>Expected launch</span></dd>
             </dl>
+
+            <a class="cta" href="contact.html">Start a project <span aria-hidden="true">&rarr;</span></a>
 
             <section class="works" aria-labelledby="works-title">
                 <h2 id="works-title">Recent work</h2>
+                <div class="works-grid">
+                <figure class="works-preview" aria-hidden="true">
+                    <span class="preview-bar" data-preview-url>gotitmaidinthevalley.com</span>
+                    <span class="works-preview-frame">
+                        <img class="is-active" src="Images/work/gotitmaid.jpg" alt="" width="1200" height="750">
+                        <img src="Images/work/stevestowing.jpg" alt="" width="1200" height="750" loading="lazy">
+                        <span class="preview-placeholder"><span>Preview coming soon</span></span>
+                    </span>
+                </figure>
+                <div class="works-body">
                 <ol class="works-list">
                     <li>
                         <a href="https://gotitmaidinthevalley.com" target="_blank" rel="noopener">
                             <span class="work-name">Got It Maid in the Valley</span>
+                            <span class="work-status done">Completed</span>
                             <span class="work-meta">House cleaning &middot; Chilliwack, BC</span>
                             <span class="work-url">gotitmaidinthevalley.com <span aria-hidden="true">&#8599;</span></span>
                         </a>
@@ -102,6 +117,7 @@
                     <li>
                         <a href="https://stevestowing.us" target="_blank" rel="noopener">
                             <span class="work-name">Steve's Towing</span>
+                            <span class="work-status done">Completed</span>
                             <span class="work-meta">Towing &amp; roadside &middot; Southwest Florida</span>
                             <span class="work-url">stevestowing.us <span aria-hidden="true">&#8599;</span></span>
                         </a>
@@ -109,11 +125,15 @@
                     <li>
                         <a href="https://theautotrainer.com" target="_blank" rel="noopener">
                             <span class="work-name">The Auto Trainer</span>
+                            <span class="work-status wip">In progress</span>
                             <span class="work-meta">Mentorship &amp; training</span>
                             <span class="work-url">theautotrainer.com <span aria-hidden="true">&#8599;</span></span>
                         </a>
                     </li>
                 </ol>
+                <a class="project-link" href="work.html">See project previews <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                </div>
             </section>
         </main>
 
@@ -121,5 +141,23 @@
             <span>Chilliwack, BC</span>
             <span>Portfolio: <a href="https://dewanism.com" target="_blank" rel="noopener">dewanism.com</a></span>
         </footer>
+
+        <script>
+            (function () {
+                var frames = document.querySelectorAll(".works-preview-frame > *");
+                var label = document.querySelector("[data-preview-url]");
+                var links = document.querySelectorAll(".works-list a");
+                Array.prototype.forEach.call(links, function (link, i) {
+                    function show() {
+                        Array.prototype.forEach.call(frames, function (frame, j) {
+                            frame.classList.toggle("is-active", i === j);
+                        });
+                        if (label) label.textContent = link.hostname.replace(/^www\./, "");
+                    }
+                    link.addEventListener("mouseenter", show);
+                    link.addEventListener("focus", show);
+                });
+            })();
+        </script>
     </body>
 </html>
