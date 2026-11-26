@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Promontory Web Designs — Design Tokens
+   Single source of truth for color, type, spacing, and breakpoints.
+   ========================================================================== */
+
+:root {
+  /* Color — navy scale derived from brand primary #0B1B2A */
+  --navy-900: #0B1B2A;
+  --navy-800: #132639;
+  --navy-700: #1C3349;
+  --navy-600: #2C4A63;
+  --navy-500: #3F6484;
+  --navy-400: #6E8CA4;
+  --navy-300: #9FB4C6;
+  --navy-200: #C7D5E0;
+  --navy-100: #E4EAF0;
+  --navy-50:  #F6F8FA;
+
+  /* Accent — muted bronze/gold, used sparingly (CTAs, small highlights) */
+  --accent-700: #9C6E1F;
+  --accent-600: #C08A2E;
+  --accent-500: #CE9C42;
+  --accent-400: #D9A94D;
+  --accent-100: #F6E9D2;
+
+  /* Text */
+  --ink: #16232F;
+  --ink-muted: #5B6B7A;
+  --fog: #EDF1F5;
+  --fog-muted: #A9B7C4;
+  --white: #FFFFFF;
+
+  /* Surfaces */
+  --surface: #FFFFFF;
+  --surface-alt: var(--navy-50);
+  --surface-dark: var(--navy-900);
+  --border: var(--navy-100);
+  --border-dark: rgba(237, 241, 245, 0.14);
+
+  /* Feedback */
+  --success: #2E7D5B;
+  --error: #B3432F;
+
+  /* Type */
+  --font-heading: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --fs-h1: clamp(2.5rem, 2rem + 2.2vw, 3.75rem);
+  --fs-h2: clamp(2rem, 1.7rem + 1.4vw, 2.75rem);
+  --fs-h3: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --fs-h4: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --fs-body-lg: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xsmall: 0.75rem;
+
+  --lh-heading: 1.15;
+  --lh-body: 1.65;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;   /* 4  */
+  --space-2: 0.5rem;    /* 8  */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.5rem;    /* 24 */
+  --space-6: 2rem;      /* 32 */
+  --space-7: 3rem;      /* 48 */
+  --space-8: 4rem;      /* 64 */
+  --space-9: 6rem;      /* 96 */
+  --space-10: 8rem;     /* 128 */
+
+  --section-padding: clamp(64px, 8vw, 120px);
+  --container-width: 1280px;
+  --container-gutter: clamp(20px, 5vw, 48px);
+
+  /* Radius & shadow */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(11, 27, 42, 0.06);
+  --shadow-md: 0 12px 28px rgba(11, 27, 42, 0.10);
+  --shadow-lg: 0 24px 56px rgba(11, 27, 42, 0.16);
+
+  --transition: 180ms ease;
+}
