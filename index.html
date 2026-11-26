@@ -69,7 +69,7 @@
             }
         </script>
     </head>
-    <body class="construction-page">
+    <body class="construction-page home">
         <header class="site-bar">
             <a class="brand" href="index.html">
                 <img src="Images/PWDLogo.png" alt="" width="36" height="36">
@@ -83,7 +83,10 @@
         <div class="hazard" aria-hidden="true"></div>
 
         <main class="construction-main wide-main">
-            <h1>A new website<br>is on the way.</h1>
+            <div class="hero">
+            <div class="intro">
+            <p class="eyebrow"><span class="eyebrow-tag">Web design</span><span class="eyebrow-place">Chilliwack, BC</span></p>
+            <h1>A new website<br><span class="accent">is on the way.</span></h1>
             <p class="lede">We're rebuilding our site, but we're booking new projects now. Take a look at some recent client work below, or get in touch to start yours.</p>
 
             <dl class="eta">
@@ -92,6 +95,18 @@
             </dl>
 
             <a class="cta" href="contact.html">Start a project <span aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <figure class="hero-mark" aria-hidden="true">
+                <span class="ring ring-outer"></span>
+                <span class="ring ring-arc"></span>
+                <span class="ring ring-inner"></span>
+                <span class="crosshair"></span>
+                <img src="Images/PWDLogo.png" alt="" width="512" height="512">
+                <span class="coord coord-n">N 49.1579&deg;</span>
+                <span class="coord coord-w">W 121.9515&deg;</span>
+            </figure>
+            </div>
 
             <section class="works" aria-labelledby="works-title">
                 <h2 id="works-title">Recent work</h2>
@@ -101,7 +116,7 @@
                     <span class="works-preview-frame">
                         <img class="is-active" src="Images/work/gotitmaid.jpg" alt="" width="1200" height="750">
                         <img src="Images/work/stevestowing.jpg" alt="" width="1200" height="750" loading="lazy">
-                        <span class="preview-placeholder"><span>Preview coming soon</span></span>
+                        <img src="Images/work/autotrainer.jpg" alt="" width="1200" height="750" loading="lazy">
                     </span>
                 </figure>
                 <div class="works-body">
@@ -123,11 +138,11 @@
                         </a>
                     </li>
                     <li>
-                        <a href="https://theautotrainer.com" target="_blank" rel="noopener">
+                        <a href="https://dewanism.github.io/AutoTrainerV2/" target="_blank" rel="noopener" data-label="theautotrainer.com &middot; preview">
                             <span class="work-name">The Auto Trainer</span>
                             <span class="work-status wip">In progress</span>
-                            <span class="work-meta">Mentorship &amp; training</span>
-                            <span class="work-url">theautotrainer.com <span aria-hidden="true">&#8599;</span></span>
+                            <span class="work-meta">Car sales training</span>
+                            <span class="work-url">View preview <span aria-hidden="true">&#8599;</span></span>
                         </a>
                     </li>
                 </ol>
@@ -152,7 +167,7 @@
                         Array.prototype.forEach.call(frames, function (frame, j) {
                             frame.classList.toggle("is-active", i === j);
                         });
-                        if (label) label.textContent = link.hostname.replace(/^www\./, "");
+                        if (label) label.textContent = link.getAttribute("data-label") || link.hostname.replace(/^www\./, "");
                     }
                     link.addEventListener("mouseenter", show);
                     link.addEventListener("focus", show);

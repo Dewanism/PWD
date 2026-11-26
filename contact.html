@@ -41,12 +41,15 @@
         <div class="hazard" aria-hidden="true"></div>
 
         <main class="construction-main wide-main">
+            <div class="intro">
             <h1>Let's build<br>your website.</h1>
             <p class="lede">Tell us a little about your business and what you need. We'll review your project and get back to you to set up a quick call.</p>
+            </div>
 
             <div class="contact-layout">
-                <!-- TODO: replace YOUR_FORM_ID with your Formspree form ID (formspree.io) -->
-                <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-contact-form>
+                <!-- Handled by Netlify Forms (detected automatically at deploy) -->
+                <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-contact-form>
+                    <input type="hidden" name="form-name" value="contact">
                     <div class="field">
                         <label for="name">Name</label>
                         <input type="text" id="name" name="name" required autocomplete="name">
@@ -80,9 +83,9 @@
                     </div>
                     <div class="trap" aria-hidden="true">
                         <label for="company-website">Leave this empty</label>
-                        <input type="text" id="company-website" name="_gotcha" tabindex="-1" autocomplete="off">
+                        <input type="text" id="company-website" name="bot-field" tabindex="-1" autocomplete="off">
                     </div>
-                    <input type="hidden" name="_subject" value="New project inquiry from dewanism.com">
+                    <input type="hidden" name="subject" value="New project inquiry from dewanism.com">
                     <div class="form-actions">
                         <button class="btn" type="submit">Send inquiry <span aria-hidden="true">&rarr;</span></button>
                         <p class="form-status" role="status" aria-live="polite"></p>
@@ -123,20 +126,14 @@
                     event.preventDefault();
                     if (!form.reportValidity()) return;
 
-                    if (form.action.indexOf("YOUR_FORM_ID") !== -1) {
-                        status.className = "form-status err";
-                        status.textContent = "The form isn't connected yet. Please check back soon.";
-                        return;
-                    }
-
                     button.disabled = true;
                     status.className = "form-status";
                     status.textContent = "Sending...";
 
-                    fetch(form.action, {
+                    fetch("/", {
                         method: "POST",
-                        body: new FormData(form),
-                        headers: { Accept: "application/json" }
+                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                        body: new URLSearchParams(new FormData(form)).toString()
                     }).then(function (response) {
                         if (!response.ok) throw new Error(response.status);
                         form.reset();

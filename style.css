@@ -9,6 +9,10 @@
     --line: rgba(255, 255, 255, 0.1);
     --gutter: clamp(20px, 5vw, 64px);
     --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --indent: clamp(20px, 3vw, 36px);
+    --stripe-gold: #ffc83d;
+    --stripe-silver: #e9eef4;
+    --stripe-blue: #2f7bff;
 }
 
 *,
@@ -103,33 +107,39 @@ html {
 }
 
 .brand-sub {
-    margin-top: 5px;
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.32em;
-    color: var(--gold);
-    text-shadow: 0 0 10px rgba(255, 207, 79, 0.45);
+    justify-self: start;
+    margin-top: 6px;
+    padding: 3px 4px 3px 7px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    background: #ffffff;
+    color: #0a1622;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.28);
 }
 
+/* Yellow ribbon banner, notched on the left */
 .status {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    padding: 8px 16px 8px 26px;
     font-family: var(--mono);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: #111;
     white-space: nowrap;
-    text-shadow: 0 0 10px rgba(255, 207, 79, 0.5);
+    background: linear-gradient(180deg, #ffe08a, var(--gold));
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%);
+    filter: drop-shadow(0 0 14px rgba(255, 200, 61, 0.35));
 }
 
 .status-dot {
     width: 8px;
     height: 8px;
-    background: var(--gold);
-    box-shadow: 0 0 10px rgba(255, 207, 79, 0.8);
+    background: #111;
     animation: blink 1.6s steps(2, start) infinite;
 }
 
@@ -137,10 +147,164 @@ html {
 .construction-main {
     align-self: center;
     width: min(100% - 2 * var(--gutter), 780px);
-    margin: clamp(40px, 9vh, 104px) var(--gutter);
-    padding-left: clamp(20px, 3vw, 36px);
-    border-left: 2px solid var(--gold);
+    margin: clamp(40px, 9vh, 104px) auto;
+    padding-left: var(--indent);
     animation: riseIn 700ms ease-out both;
+}
+
+/* Homepage hero: text left, emblem right */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+}
+
+.home::after {
+    display: none;
+}
+
+/* Two-part ribbon banner above the headline */
+.eyebrow {
+    display: inline-flex;
+    align-items: stretch;
+    margin: 0 0 20px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    filter: drop-shadow(0 0 14px rgba(255, 200, 61, 0.22));
+}
+
+.eyebrow-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    background: linear-gradient(180deg, #ffe08a, var(--gold));
+    color: #111;
+}
+
+.eyebrow-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: #111;
+    transform: rotate(45deg);
+}
+
+.eyebrow-place {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 26px 7px 14px;
+    background: linear-gradient(90deg, rgba(255, 200, 61, 0.2), rgba(255, 200, 61, 0.07));
+    box-shadow: inset 0 1px 0 rgba(255, 200, 61, 0.45), inset 0 -1px 0 rgba(255, 200, 61, 0.45);
+    color: #ffe6a6;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+}
+
+.construction-main h1 .accent {
+    background: linear-gradient(180deg, #fff0bf, var(--gold) 55%, #e6a21c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 18px rgba(255, 200, 61, 0.25));
+}
+
+.hero-mark {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 400px);
+    aspect-ratio: 1;
+    margin: 0;
+    display: grid;
+    place-items: center;
+}
+
+.hero-mark img {
+    position: relative;
+    width: 46%;
+    height: auto;
+    filter:
+        drop-shadow(0 0 22px rgba(255, 255, 255, 0.12))
+        drop-shadow(0 12px 30px rgba(0, 0, 0, 0.5));
+}
+
+.ring {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.ring-outer {
+    inset: 0;
+    border: 1px dashed rgba(255, 255, 255, 0.16);
+    animation: spin 90s linear infinite;
+}
+
+.ring-arc {
+    inset: 7%;
+    border: 2px solid transparent;
+    border-top-color: var(--gold);
+    border-right-color: rgba(255, 200, 61, 0.35);
+    filter: drop-shadow(0 0 8px rgba(255, 200, 61, 0.55));
+    animation: spin 14s linear infinite;
+}
+
+.ring-inner {
+    inset: 18%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: radial-gradient(circle, rgba(47, 123, 255, 0.16), rgba(6, 18, 31, 0) 70%);
+}
+
+.crosshair {
+    position: absolute;
+    inset: -6%;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) center / 100% 1px no-repeat,
+        linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)) center / 1px 100% no-repeat;
+}
+
+.coord {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: var(--faint);
+}
+
+.coord-n {
+    top: 4%;
+    left: 0;
+}
+
+.coord-w {
+    bottom: 4%;
+    right: 0;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 860px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-mark {
+        display: none;
+    }
+}
+
+/* Gold rule beside the intro only */
+.intro {
+    margin-left: calc(-1 * var(--indent));
+    padding-left: calc(var(--indent) - 2px);
+    border-left: 2px solid var(--gold);
 }
 
 .construction-main h1 {
@@ -398,6 +562,32 @@ html {
 
 .works-preview-frame > .is-active {
     opacity: 1;
+}
+
+/* Tri-colour racing stripe beside the work list */
+.works-body {
+    position: relative;
+    padding-left: 34px;
+}
+
+.works-body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 16px;
+    /* Gold, polished silver and electric blue: warm, neutral, cool */
+    background:
+        linear-gradient(180deg, #ffe49a, var(--stripe-gold) 40%, #e6a21c 100%) 0 0 / 4px 100% no-repeat,
+        linear-gradient(180deg, #ffffff, var(--stripe-silver) 30%, #a9b4c2 60%, #f4f7fa 85%, #b8c2ce) 6px 0 / 4px 100% no-repeat,
+        linear-gradient(180deg, #6fb0ff, var(--stripe-blue) 45%, #1f5fd6 100%) 12px 0 / 4px 100% no-repeat;
+    /* Fade the ends so the stripe feels drawn, not boxed */
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+    filter:
+        drop-shadow(0 0 4px rgba(255, 200, 61, 0.35))
+        drop-shadow(0 0 10px rgba(47, 123, 255, 0.3));
 }
 
 .works-body .project-link {
@@ -760,8 +950,12 @@ a.project-link:hover {
     }
 
     .brand-sub {
-        font-size: 0.58rem;
-        letter-spacing: 0.26em;
+        font-size: 0.54rem;
+        letter-spacing: 0.24em;
+    }
+
+    .status {
+        padding: 7px 12px 7px 22px;
     }
 
     .status {
@@ -808,11 +1002,14 @@ a.project-link:hover {
     .status {
         font-size: 0;
         gap: 0;
+        padding: 9px 12px 9px 22px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .construction-main,
+    .ring-outer,
+    .ring-arc,
     .status-dot,
     .work-status.wip::before {
         animation: none;
